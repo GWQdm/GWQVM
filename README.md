@@ -1,4 +1,5 @@
 # GWQVM
+下载链接：https://4kn1bh9hmb0jr.doubao.link/app/app_17k2f7sht6a/#download
 GWQVM — 亚克力材质虚拟机管理软件
 由 GWQ 工作室 出品 · 基于开源 QEMU 虚拟化引擎
 GWQVM 是一款现代化的 Windows 桌面虚拟机管理软件，提供与 VMware 一致的虚拟机创建、设置与运行体验，界面采用 亚克力（Acrylic）材质，支持深色 / 浅色 / 跟随系统三种主题与细腻动画。⚠️ 重要说明（请先阅读）
