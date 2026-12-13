@@ -1,0 +1,70 @@
+{
+  "name": "gwqvm",
+  "version": "1.5.5",
+  "description": "GWQVM —— 由 GWQ 工作室出品的亚克力材质虚拟机管理软件（QEMU 后端）",
+  "author": "GWQ 工作室",
+  "license": "MIT",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "build": {
+    "appId": "com.gwqstudio.gwqvm",
+    "productName": "GWQVM",
+    "copyright": "Copyright © 2025 GWQ 工作室",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json",
+      "!assets/tools/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/tools",
+        "to": "tools"
+      },
+      {
+        "from": "assets/source",
+        "to": "source"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GWQVM",
+      "license": "build/license.txt",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

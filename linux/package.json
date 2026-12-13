@@ -1,0 +1,139 @@
+{
+  "name": "gwqvm",
+  "version": "1.5.5",
+  "description": "GWQVM —— 由 GWQ 工作室出品的亚克力材质虚拟机管理软件（QEMU/KVM 后端）",
+  "author": {
+    "name": "GWQ Studio",
+    "email": "studio@gwqvm.app"
+  },
+  "license": "MIT",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "build": {
+    "appId": "com.gwqstudio.gwqvm",
+    "productName": "GWQVM",
+    "copyright": "Copyright © 2025 GWQ 工作室",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/tools",
+        "to": "tools"
+      },
+      {
+        "from": "assets/source",
+        "to": "source"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GWQVM",
+      "license": "build/license.txt",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "System",
+      "maintainer": "GWQ Studio <studio@gwqvm.app>",
+      "vendor": "GWQ Studio",
+      "synopsis": "GWQVM 虚拟机管理软件",
+      "description": "GWQVM：亚克力材质的虚拟机管理器，基于 QEMU/KVM，支持虚拟机创建、快照、克隆、VNC 控制台。",
+      "artifactName": "${productName}-${version}-linux-x64.${ext}"
+    },
+    "appImage": {
+      "artifactName": "${productName}-${version}-linux-x64.AppImage"
+    },
+    "deb": {
+      "artifactName": "${productName}-${version}-linux-x64.deb",
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    },
+    "rpm": {
+      "artifactName": "${productName}-${version}-linux-x64.rpm",
+      "depends": [
+        "gtk3",
+        "libnotify",
+        "nss",
+        "libXScrnSaver",
+        "libXtst",
+        "xdg-utils",
+        "at-spi2-core",
+        "libuuid",
+        "libsecret"
+      ]
+    }
+  },
+  "homepage": "https://4kn1bh9hmb0jr.doubao.link/app/app_17kazktx2gp"
+}
